@@ -12,6 +12,7 @@ import (
 	"os"
 	"path/filepath"
 	"runtime"
+	"strings"
 	"time"
 	"unsafe"
 
@@ -326,7 +327,7 @@ func (rc *receiver) doSymlink(a *sendAttrs) error {
 	if err != nil {
 		return err
 	}
-	if err := unix.Symlink(a.pathLink, p); err != nil {
+	if err := unix.Symlink(strings.TrimSuffix(a.pathLink, "\x00"), p); err != nil {
 		return fmt.Errorf("symlink %s -> %s: %w", p, a.pathLink, err)
 	}
 	return nil
